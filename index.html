@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Jan Lönnqvist · Digital Designer (Medior) · DGA</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --yellow: #FFDD00;
+            --orange: #F89E21;
+            --black: #0A0A0A;
+            --white: #FFFFFF;
+            --grey-50: #FAFAFA;
+            --grey-100: #F4F4F4;
+            --grey-300: #D4D4D4;
+            --grey-500: #737373;
+            --grey-700: #404040;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            background: var(--white);
+            font-family: 'Inter', sans-serif;
+            color: var(--black);
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Top accent bar */
+        .accent-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 6px;
+            background: var(--yellow);
+            z-index: 1000;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 6px;
+            left: 0;
+            right: 0;
+            padding: 24px 56px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 100;
+            background: rgba(255,255,255,0.92);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(0,0,0,0.06);
+        }
+
+        .logo {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            font-size: 20px;
+            letter-spacing: -0.02em;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-dot {
+            width: 14px;
+            height: 14px;
+            background: var(--yellow);
+            border-radius: 2px;
+        }
+
+        .nav-link {
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 0.02em;
+            color: var(--black);
+            text-decoration: none;
+            padding: 12px 24px;
+            background: var(--yellow);
+            border-radius: 4px;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .nav-link:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 4px 4px 0 var(--black);
+        }
+
+        /* Hero */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 140px 56px 80px;
+            position: relative;
+            background:
+                linear-gradient(to bottom, var(--white) 0%, var(--grey-50) 100%);
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 30%;
+            right: -10%;
+            width: 500px;
+            height: 500px;
+            background: var(--yellow);
+            border-radius: 50%;
+            filter: blur(120px);
+            opacity: 0.4;
+            z-index: 0;
+        }
+
+        .hero > * { position: relative; z-index: 1; }
+
+        .hero-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--grey-700);
+            margin-bottom: 32px;
+            padding: 8px 16px;
+            background: var(--white);
+            border: 1px solid var(--grey-300);
+            border-radius: 100px;
+            width: fit-content;
+        }
+
+        .hero-tag::before {
+            content: '';
+            width: 8px;
+            height: 8px;
+            background: var(--orange);
+            border-radius: 50%;
+            animation: pulse 2s ease infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.4); opacity: 0.6; }
+        }
+
+        .hero-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(56px, 11vw, 160px);
+            font-weight: 700;
+            line-height: 0.92;
+            letter-spacing: -0.04em;
+            margin-bottom: 40px;
+            max-width: 1100px;
+        }
+
+        .hero-title .marker {
+            display: inline-block;
+            background: var(--yellow);
+            padding: 0 16px;
+            transform: rotate(-1deg);
+            margin: 0 4px;
+        }
+
+        .hero-subtitle {
+            font-size: 22px;
+            font-weight: 400;
+            color: var(--grey-700);
+            max-width: 620px;
+            line-height: 1.55;
+            margin-bottom: 48px;
+        }
+
+        .hero-meta {
+            display: flex;
+            gap: 40px;
+            flex-wrap: wrap;
+            padding-top: 32px;
+            border-top: 1px solid var(--grey-300);
+            max-width: 700px;
+        }
+
+        .hero-meta-item {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .hero-meta-label {
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--grey-500);
+        }
+
+        .hero-meta-value {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--black);
+        }
+
+        /* Sections */
+        section {
+            padding: 140px 56px;
+            position: relative;
+        }
+
+        .section-tag {
+            display: inline-block;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            color: var(--black);
+            margin-bottom: 32px;
+            padding: 6px 14px;
+            background: var(--yellow);
+            border-radius: 4px;
+        }
+
+        .section-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(38px, 6vw, 72px);
+            font-weight: 700;
+            line-height: 1.05;
+            letter-spacing: -0.03em;
+            margin-bottom: 32px;
+            max-width: 900px;
+        }
+
+        .section-text {
+            font-size: 19px;
+            line-height: 1.7;
+            color: var(--grey-700);
+            max-width: 680px;
+        }
+
+        /* About metrics */
+        .metrics {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 24px;
+            margin-top: 80px;
+        }
+
+        .metric {
+            padding: 40px 32px;
+            background: var(--grey-50);
+            border: 1px solid var(--grey-100);
+            border-radius: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .metric:hover {
+            background: var(--yellow);
+            border-color: var(--black);
+            transform: translateY(-4px);
+        }
+
+        .metric-number {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 64px;
+            font-weight: 700;
+            letter-spacing: -0.04em;
+            line-height: 1;
+            margin-bottom: 12px;
+        }
+
+        .metric-label {
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--grey-700);
+            line-height: 1.4;
+        }
+
+        .metric:hover .metric-label { color: var(--black); }
+
+        /* Experience */
+        .experience {
+            background: var(--black);
+            color: var(--white);
+        }
+
+        .experience .section-text { color: var(--grey-300); }
+
+        .timeline {
+            margin-top: 80px;
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+        }
+
+        .timeline-row {
+            display: grid;
+            grid-template-columns: 140px 1fr 1fr;
+            gap: 40px;
+            padding: 32px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            align-items: baseline;
+            transition: padding 0.3s ease;
+        }
+
+        .timeline-row:hover {
+            padding-left: 24px;
+        }
+
+        .timeline-row:hover .timeline-year {
+            color: var(--yellow);
+        }
+
+        .timeline-year {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--grey-500);
+            transition: color 0.3s ease;
+        }
+
+        .timeline-company {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 28px;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+        }
+
+        .timeline-role {
+            font-size: 15px;
+            color: var(--grey-300);
+            line-height: 1.6;
+        }
+
+        /* Why DGA */
+        .why-dga {
+            background: var(--yellow);
+            color: var(--black);
+        }
+
+        .why-dga .section-tag {
+            background: var(--black);
+            color: var(--yellow);
+        }
+
+        .why-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+            margin-top: 72px;
+        }
+
+        .why-card {
+            background: var(--white);
+            border: 2px solid var(--black);
+            border-radius: 12px;
+            padding: 40px 32px;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .why-card:hover {
+            transform: translate(-4px, -4px);
+            box-shadow: 8px 8px 0 var(--black);
+        }
+
+        .why-card-num {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--orange);
+            margin-bottom: 20px;
+            letter-spacing: 0.05em;
+        }
+
+        .why-card-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 22px;
+            font-weight: 700;
+            line-height: 1.2;
+            letter-spacing: -0.02em;
+            margin-bottom: 16px;
+        }
+
+        .why-card-desc {
+            font-size: 15px;
+            line-height: 1.65;
+            color: var(--grey-700);
+        }
+
+        /* Process / approach */
+        .approach {
+            background: var(--grey-50);
+        }
+
+        .approach-list {
+            margin-top: 64px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .approach-item {
+            padding: 36px 0;
+            border-top: 1px solid var(--grey-300);
+            display: grid;
+            grid-template-columns: 80px 1fr 2fr;
+            gap: 40px;
+            align-items: baseline;
+        }
+
+        .approach-item:last-child { border-bottom: 1px solid var(--grey-300); }
+
+        .approach-num {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--orange);
+            letter-spacing: 0.1em;
+        }
+
+        .approach-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 26px;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            line-height: 1.2;
+        }
+
+        .approach-desc {
+            font-size: 16px;
+            line-height: 1.7;
+            color: var(--grey-700);
+        }
+
+        /* CTA */
+        .cta {
+            text-align: center;
+            padding: 180px 56px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 700px;
+            height: 700px;
+            background: var(--yellow);
+            border-radius: 50%;
+            filter: blur(140px);
+            opacity: 0.5;
+            z-index: 0;
+        }
+
+        .cta > * { position: relative; z-index: 1; }
+
+        .cta-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(48px, 9vw, 96px);
+            font-weight: 700;
+            letter-spacing: -0.04em;
+            line-height: 1;
+            margin-bottom: 28px;
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-subtitle {
+            font-size: 19px;
+            color: var(--grey-700);
+            margin-bottom: 56px;
+            max-width: 560px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.6;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            display: inline-block;
+            padding: 20px 40px;
+            background: var(--black);
+            color: var(--yellow);
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            text-decoration: none;
+            border-radius: 4px;
+            border: 2px solid var(--black);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .btn-primary:hover {
+            transform: translate(-3px, -3px);
+            box-shadow: 6px 6px 0 var(--yellow);
+        }
+
+        .btn-secondary {
+            display: inline-block;
+            padding: 20px 40px;
+            background: var(--white);
+            color: var(--black);
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            text-decoration: none;
+            border-radius: 4px;
+            border: 2px solid var(--black);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .btn-secondary:hover {
+            transform: translate(-3px, -3px);
+            box-shadow: 6px 6px 0 var(--black);
+        }
+
+        /* Footer */
+        footer {
+            padding: 56px;
+            background: var(--black);
+            color: var(--white);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 24px;
+        }
+
+        .footer-text {
+            font-size: 13px;
+            color: var(--grey-500);
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 28px;
+        }
+
+        .footer-links a {
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--white);
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+        .footer-links a:hover { color: var(--yellow); }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .timeline-row {
+                grid-template-columns: 1fr;
+                gap: 8px;
+            }
+            .approach-item {
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav { padding: 18px 24px; }
+            .hero { padding: 130px 24px 80px; }
+            section { padding: 100px 24px; }
+            .cta { padding: 120px 24px; }
+            footer { padding: 40px 24px; }
+            .hero-meta { gap: 28px; }
+            .timeline-row:hover { padding-left: 0; }
+            .hero-title .marker { padding: 0 10px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="accent-bar"></div>
+
+<nav>
+    <div class="logo">
+        <span class="logo-dot"></span>
+        <span>DGA</span>
+    </div>
+    <a href="mailto:jan.lonnqvist@windowslive.com" class="nav-link">Get in touch</a>
+</nav>
+
+<section class="hero">
+    <div class="hero-tag">Application · Digital Designer (Medior)</div>
+    <h1 class="hero-title">
+        Boosting<br>brands is<br><span class="marker">my craft.</span>
+    </h1>
+    <p class="hero-subtitle">12+ years shaping visual systems for brands that need to move fast and stand out — exactly the kind of work DGA is built for.</p>
+
+    <div class="hero-meta">
+        <div class="hero-meta-item">
+            <span class="hero-meta-label">Candidate</span>
+            <span class="hero-meta-value">Jan Lönnqvist</span>
+        </div>
+        <div class="hero-meta-item">
+            <span class="hero-meta-label">Role</span>
+            <span class="hero-meta-value">Digital Designer (Medior)</span>
+        </div>
+        <div class="hero-meta-item">
+            <span class="hero-meta-label">Experience</span>
+            <span class="hero-meta-value">2013 — Present</span>
+        </div>
+        <div class="hero-meta-item">
+            <span class="hero-meta-label">Status</span>
+            <span class="hero-meta-value">Open to relocate</span>
+        </div>
+    </div>
+</section>
+
+<section>
+    <div class="section-tag">About</div>
+    <h2 class="section-title">A designer who has shipped at every scale — from in-store retail to enterprise logistics.</h2>
+    <p class="section-text">I've spent the last decade producing design that earns its keep. Campaigns that move product. Identity work that holds up under daily use. Systems that survive contact with real teams, real deadlines, real markets. That's the kind of work DGA is hired to deliver — and it's the work I want to keep doing.</p>
+
+    <div class="metrics">
+        <div class="metric">
+            <div class="metric-number">12+</div>
+            <div class="metric-label">Years in commercial design</div>
+        </div>
+        <div class="metric">
+            <div class="metric-number">7</div>
+            <div class="metric-label">Brands shaped in-house</div>
+        </div>
+        <div class="metric">
+            <div class="metric-number">3</div>
+            <div class="metric-label">Countries' markets served</div>
+        </div>
+        <div class="metric">
+            <div class="metric-number">∞</div>
+            <div class="metric-label">Recipe cards, banners & assets shipped</div>
+        </div>
+    </div>
+</section>
+
+<section class="experience">
+    <div class="section-tag">Experience</div>
+    <h2 class="section-title">From Multiprint to GLS Group — a track record built on shipping.</h2>
+    <p class="section-text">A path through retail, logistics, lifestyle and luxury. Each stop a different audience, a different medium, a different speed.</p>
+
+    <div class="timeline">
+        <div class="timeline-row">
+            <div class="timeline-year">2024 — Now</div>
+            <div class="timeline-company">GLS Group</div>
+            <div class="timeline-role">Group Graphic Designer · Visual identity work across European markets for one of Europe's largest logistics networks.</div>
+        </div>
+        <div class="timeline-row">
+            <div class="timeline-year">2024</div>
+            <div class="timeline-company">DHL (freelance)</div>
+            <div class="timeline-role">Senior Graphic Designer · 7-month contract delivering high-output design for a global logistics brand.</div>
+        </div>
+        <div class="timeline-row">
+            <div class="timeline-year">2022 — 2024</div>
+            <div class="timeline-company">Rituals</div>
+            <div class="timeline-role">Visual Specialist · DTP and graphic design for in-store retail across the Rituals network — a masterclass in restraint and premium craft.</div>
+        </div>
+        <div class="timeline-row">
+            <div class="timeline-year">2022</div>
+            <div class="timeline-company">HelloFresh</div>
+            <div class="timeline-role">Creative / DTP · Recipe card design and production for Benelux and France. Volume work, tight cycles, high standards.</div>
+        </div>
+        <div class="timeline-row">
+            <div class="timeline-year">2019 — 2020</div>
+            <div class="timeline-company">IKEA Group</div>
+            <div class="timeline-role">Graphic Artist · DTP and graphic design at the scale only IKEA operates at.</div>
+        </div>
+        <div class="timeline-row">
+            <div class="timeline-year">2019</div>
+            <div class="timeline-company">Valve</div>
+            <div class="timeline-role">Art Director · Art direction, DTP and graphic design across a 7-month engagement.</div>
+        </div>
+        <div class="timeline-row">
+            <div class="timeline-year">2013 — 2019</div>
+            <div class="timeline-company">Earlier roles</div>
+            <div class="timeline-role">Multiprint Ltd onward — the print, production and craft foundation that everything since has been built on.</div>
+        </div>
+    </div>
+</section>
+
+<section class="why-dga">
+    <div class="section-tag">Why DGA</div>
+    <h2 class="section-title">Growth is a process. So is good design.</h2>
+    <p class="section-text" style="color: var(--grey-700);">DGA's work sits where I spend most of my time anyway: between strategy, creative, and the actual execution that ships. A medior digital designer role is exactly the gear I want to be in — close to the craft, with the speed of an agency client list.</p>
+
+    <div class="why-grid">
+        <div class="why-card">
+            <div class="why-card-num">01</div>
+            <div class="why-card-title">Multi-brand fluency</div>
+            <div class="why-card-desc">From IKEA to Rituals to GLS — I switch tone, system and audience without losing the thread. Agencies live or die by this.</div>
+        </div>
+        <div class="why-card">
+            <div class="why-card-num">02</div>
+            <div class="why-card-title">Built for the cadence</div>
+            <div class="why-card-desc">HelloFresh recipe cards taught me what real volume looks like. Agency timelines hold no surprises.</div>
+        </div>
+        <div class="why-card">
+            <div class="why-card-num">03</div>
+            <div class="why-card-title">Production-grade craft</div>
+            <div class="why-card-desc">DTP roots mean every file I hand off is print-ready, brand-correct, and built to be picked up by the next pair of hands.</div>
+        </div>
+        <div class="why-card">
+            <div class="why-card-num">04</div>
+            <div class="why-card-title">Recruitment & B2B</div>
+            <div class="why-card-desc">In-house experience at the brands DGA's recruitment marketing serves. I know the audience from the other side of the brief.</div>
+        </div>
+    </div>
+</section>
+
+<section class="approach">
+    <div class="section-tag">How I work</div>
+    <h2 class="section-title">Less decoration. More decision.</h2>
+    <p class="section-text">A short version of what shows up when I'm on a project.</p>
+
+    <div class="approach-list">
+        <div class="approach-item">
+            <div class="approach-num">/ 01</div>
+            <div class="approach-title">Read the brand before the brief</div>
+            <div class="approach-desc">Every brand has a logic — colour, typography, voice, rhythm. I learn it first so the work fits when it lands, instead of looking like a guest.</div>
+        </div>
+        <div class="approach-item">
+            <div class="approach-num">/ 02</div>
+            <div class="approach-title">Type carries the weight</div>
+            <div class="approach-desc">Most refreshes are won and lost on the type system, not the colour palette. I lead there.</div>
+        </div>
+        <div class="approach-item">
+            <div class="approach-num">/ 03</div>
+            <div class="approach-title">Ship at production quality</div>
+            <div class="approach-desc">Files are clean, named and structured for the next person. No firefighting at handoff.</div>
+        </div>
+        <div class="approach-item">
+            <div class="approach-num">/ 04</div>
+            <div class="approach-title">Iterate on signal, not opinion</div>
+            <div class="approach-desc">A round of revisions that's clearly tied to the brief, the audience or the data is worth ten that aren't.</div>
+        </div>
+    </div>
+</section>
+
+<section class="cta">
+    <h2 class="cta-title">Let's grow something.</h2>
+    <p class="cta-subtitle">If DGA is hiring a medior who can land on day one and ship at quality, I'd like a conversation.</p>
+    <div class="cta-buttons">
+        <a href="mailto:jan.lonnqvist@windowslive.com" class="btn-primary">Email Jan</a>
+        <a href="https://definitelynotjan.github.io/Portfolio/" target="_blank" class="btn-secondary">View portfolio</a>
+    </div>
+</section>
+
+<footer>
+    <div class="footer-text">© 2026 Jan Lönnqvist · Application for Digital Designer (Medior), DGA</div>
+    <div class="footer-links">
+        <a href="https://www.linkedin.com/in/jan-lonnqvist" target="_blank">LinkedIn</a>
+        <a href="https://definitelynotjan.github.io/Portfolio/" target="_blank">Portfolio</a>
+        <a href="mailto:jan.lonnqvist@windowslive.com">Email</a>
+    </div>
+</footer>
+
+<script>
+const observerOptions = { threshold: 0.1, rootMargin: '0px 0px -60px 0px' };
+
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.style.opacity = '1';
+            entry.target.style.transform = 'translateY(0)';
+        }
+    });
+}, observerOptions);
+
+document.querySelectorAll('section, .metric, .why-card, .timeline-row, .approach-item').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(28px)';
+    el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+    observer.observe(el);
+});
+
+document.querySelectorAll('.metric').forEach((el, i) => el.style.transitionDelay = `${i * 0.08}s`);
+document.querySelectorAll('.why-card').forEach((el, i) => el.style.transitionDelay = `${i * 0.08}s`);
+document.querySelectorAll('.timeline-row').forEach((el, i) => el.style.transitionDelay = `${i * 0.05}s`);
+document.querySelectorAll('.approach-item').forEach((el, i) => el.style.transitionDelay = `${i * 0.08}s`);
+</script>
+
+</body>
+</html>
